@@ -1,0 +1,214 @@
+﻿:root {
+    --bg-main: #111111;
+    --bg-accent: #262626;
+    --panel: rgba(18, 18, 18, 0.82);
+    --panel-border: rgba(255, 255, 255, 0.12);
+    --text-main: #f1eee6;
+    --text-soft: #c8bca8;
+    --button-bg: #3a332c;
+    --button-border: rgba(255, 214, 153, 0.28);
+    --button-hover: #52453b;
+    --map-bg: rgba(20, 16, 12, 0.8);
+    --map-border: rgba(255, 214, 153, 0.18);
+    --map-glow: rgba(255, 214, 153, 0.16);
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(circle at top, color-mix(in srgb, var(--bg-accent) 80%, transparent), transparent 42%),
+        linear-gradient(180deg, var(--bg-main), #0b0b0b 72%);
+    color: var(--text-main);
+    font-family: "MS Gothic", "Yu Gothic", monospace;
+    text-align: center;
+    letter-spacing: 0.04em;
+}
+
+#game {
+    max-width: 760px;
+    margin: 24px auto;
+    padding: 24px 20px 28px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 18px;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.34);
+    backdrop-filter: blur(6px);
+}
+
+h1 {
+    margin: 0 0 16px;
+    color: var(--text-soft);
+    font-size: 30px;
+}
+
+button {
+    margin: 5px;
+    padding: 10px 14px;
+    background: var(--button-bg);
+    color: var(--text-main);
+    border: 1px solid var(--button-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: var(--button-hover);
+    transform: translateY(-1px);
+}
+
+.bar {
+    width: min(340px, 88%);
+    height: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 8px auto;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.hp {
+    height: 100%;
+    background: linear-gradient(90deg, #45cc6f, #99ef8f);
+}
+
+.mp {
+    height: 100%;
+    background: linear-gradient(90deg, #4566db, #75c9ff);
+}
+
+.exp {
+    height: 100%;
+    background: linear-gradient(90deg, #d4aa39, #ffe08a);
+    width: 0%;
+    transition: 0.3s;
+}
+
+#status,
+#log,
+#enemy-name {
+    white-space: pre-wrap;
+}
+
+#map {
+    white-space: pre;
+    margin: 16px auto;
+    padding: 18px 20px;
+    width: fit-content;
+    min-width: 320px;
+    background: var(--map-bg);
+    border: 1px solid var(--map-border);
+    border-radius: 16px;
+    box-shadow: inset 0 0 24px var(--map-glow);
+    line-height: 1.35;
+    font-size: 19px;
+    font-family: Consolas, "Courier New", monospace;
+    letter-spacing: 0;
+    font-variant-ligatures: none;
+}
+
+#log {
+    min-height: 70px;
+    margin: 14px auto;
+    padding: 12px 14px;
+    max-width: 560px;
+    color: var(--text-soft);
+}
+
+.hidden {
+    display: none !important;
+}
+
+body[data-theme="ruins"] {
+    --bg-main: #17110c;
+    --bg-accent: #5a4934;
+    --panel: rgba(30, 22, 16, 0.85);
+    --panel-border: rgba(209, 168, 100, 0.16);
+    --text-main: #f2eadb;
+    --text-soft: #d2b78e;
+    --button-bg: #473729;
+    --button-border: rgba(216, 185, 122, 0.22);
+    --button-hover: #5b4631;
+    --map-bg: rgba(39, 28, 17, 0.85);
+    --map-border: rgba(216, 185, 122, 0.24);
+    --map-glow: rgba(216, 185, 122, 0.12);
+}
+
+body[data-theme="guardian"] {
+    --bg-main: #15130f;
+    --bg-accent: #93805b;
+    --panel: rgba(28, 24, 18, 0.88);
+    --panel-border: rgba(244, 220, 161, 0.18);
+    --text-main: #fbf5e6;
+    --text-soft: #e4ce9d;
+    --button-bg: #58482f;
+    --button-border: rgba(255, 228, 162, 0.28);
+    --button-hover: #6f5a39;
+    --map-bg: rgba(42, 35, 24, 0.9);
+    --map-border: rgba(255, 228, 162, 0.24);
+    --map-glow: rgba(255, 228, 162, 0.14);
+}
+
+body[data-theme="armory"] {
+    --bg-main: #0d1118;
+    --bg-accent: #5b2731;
+    --panel: rgba(16, 20, 30, 0.88);
+    --panel-border: rgba(187, 98, 104, 0.18);
+    --text-main: #edf0f7;
+    --text-soft: #d2a2a5;
+    --button-bg: #33232a;
+    --button-border: rgba(205, 122, 128, 0.24);
+    --button-hover: #473038;
+    --map-bg: rgba(18, 23, 34, 0.92);
+    --map-border: rgba(187, 98, 104, 0.22);
+    --map-glow: rgba(187, 98, 104, 0.14);
+}
+
+body[data-theme="tomb"] {
+    --bg-main: #0c1014;
+    --bg-accent: #48636d;
+    --panel: rgba(14, 22, 25, 0.9);
+    --panel-border: rgba(124, 163, 176, 0.16);
+    --text-main: #ebf1f3;
+    --text-soft: #adc5cc;
+    --button-bg: #26363b;
+    --button-border: rgba(143, 186, 198, 0.22);
+    --button-hover: #30464b;
+    --map-bg: rgba(15, 28, 31, 0.92);
+    --map-border: rgba(143, 186, 198, 0.18);
+    --map-glow: rgba(143, 186, 198, 0.14);
+}
+
+body[data-theme="abyss"] {
+    --bg-main: #120b1a;
+    --bg-accent: #5a2265;
+    --panel: rgba(18, 10, 27, 0.9);
+    --panel-border: rgba(185, 92, 207, 0.18);
+    --text-main: #f3e8f8;
+    --text-soft: #d5a8e7;
+    --button-bg: #341841;
+    --button-border: rgba(194, 104, 218, 0.24);
+    --button-hover: #462056;
+    --map-bg: rgba(21, 10, 32, 0.92);
+    --map-border: rgba(194, 104, 218, 0.22);
+    --map-glow: rgba(194, 104, 218, 0.18);
+}
+
+@media (max-width: 640px) {
+    #game {
+        margin: 0;
+        min-height: 100vh;
+        border-radius: 0;
+        padding: 18px 12px 24px;
+    }
+
+    #map {
+        min-width: 0;
+        font-size: 16px;
+        padding: 14px 12px;
+    }
+
+    button {
+        padding: 9px 11px;
+    }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+    <h1>Dungeon RPG</h1>
+    <div id="status"></div>
+    <div class="bar"><div id="hpbar" class="hp"></div></div>
+    <div class="bar"><div id="mpbar" class="mp"></div></div>
+    <div class="bar"><div id="expbar" class="exp"></div></div>
+
+    <div id="exploration-view">
+        <pre id="map"></pre>
+    </div>
+
+    <div id="battle-view" class="hidden">
+        <div id="enemy-display">
+            <pre id="enemy-visual">( `o' )</pre>
+            <p id="enemy-name">敵があらわれた</p>
+        </div>
+    </div>
+
+    <div id="log"></div>
+    <div id="buttons"></div>
+</div>
+
+<script src="player.js"></script>
+<script src="dungeon.js"></script>
+<script src="battle.js"></script>
+<script src="inventory.js"></script>
+<script src="chest.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
